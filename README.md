@@ -1,17 +1,18 @@
 # CodeAlpha_EDA
 
-CodeAlpha_EDA
-
 Exploratory Data Analysis of 1,000 books scraped from books.toscrape.com.
 Built for the CodeAlpha Data Analytics Internship, Task 2.
 
 Dataset
 
-Item  Detail
-Source  My web scraping project, CodeAlpha_webscraping
-File  books.csv
-Size  1,000 rows x 5 columns
-Columns  title, price_gbp, rating, stock, link
++---------+--------------------------------------------------+
+| Item    | Detail                                           |
++---------+--------------------------------------------------+
+| Source  | My web scraping project (CodeAlpha_webscraping)  |
+| File    | books.csv                                        |
+| Size    | 1,000 rows x 5 columns                           |
+| Columns | title, price_gbp, rating, stock, link            |
++---------+--------------------------------------------------+
 
 Questions I asked
 
@@ -36,47 +37,59 @@ Data quality
 
 Price
 
-Statistic  Value
-Mean  £35.07
-Median  £35.98
-Standard deviation  £14.45
-Minimum  £10.00
-25th percentile  £22.11
-75th percentile  £47.46
-Maximum  £59.99
-Skewness  -0.04
-Outliers (IQR rule)  0
++--------------------+---------+
+| Statistic          | Value   |
++--------------------+---------+
+| Mean               | £35.07  |
+| Median             | £35.98  |
+| Standard deviation | £14.45  |
+| Minimum            | £10.00  |
+| 25th percentile    | £22.11  |
+| 75th percentile    | £47.46  |
+| Maximum            | £59.99  |
+| Skewness           | -0.04   |
+| Outliers (IQR)     | 0       |
++--------------------+---------+
 
 Prices are almost symmetric and spread fairly evenly across the £10 to £60 range. The IQR fences were -£15.92 and £85.48, and no book falls outside them.
 
 Ratings
 
-Stars  Books  Share
-1  226  22.6%
-2  196  19.6%
-3  203  20.3%
-4  179  17.9%
-5  196  19.6%
++-------+-------+--------+
+| Stars | Books | Share  |
++-------+-------+--------+
+|   1   |  226  | 22.6%  |
+|   2   |  196  | 19.6%  |
+|   3   |  203  | 20.3%  |
+|   4   |  179  | 17.9%  |
+|   5   |  196  | 19.6%  |
++-------+-------+--------+
 
 A chi-square test for equal shares gave p = 0.215, so the ratings are statistically evenly spread.
 
 Price vs rating
 
-Stars  Books  Mean price  Median price  Std dev
-1  226  £34.56  £34.77  13.95
-2  196  £34.81  £36.22  13.61
-3  203  £34.69  £33.78  14.70
-4  179  £36.09  £37.80  15.08
-5  196  £35.37  £36.90  15.05
++-------+-------+------------+--------------+---------+
+| Stars | Books | Mean price | Median price | Std dev |
++-------+-------+------------+--------------+---------+
+|   1   |  226  |   £34.56   |    £34.77    |  13.95  |
+|   2   |  196  |   £34.81   |    £36.22    |  13.61  |
+|   3   |  203  |   £34.69   |    £33.78    |  14.70  |
+|   4   |  179  |   £36.09   |    £37.80    |  15.08  |
+|   5   |  196  |   £35.37   |    £36.90    |  15.05  |
++-------+-------+------------+--------------+---------+
 
 Statistical tests
 
-Test  Result  Meaning
-Pearson correlation  r = 0.028, p = 0.374  Essentially no linear relationship
-Spearman correlation  rho = 0.029, p = 0.356  Essentially no rank relationship
-One-way ANOVA  F = 0.366, p = 0.833  Mean price does not differ by rating
-Kruskal-Wallis  H = 1.564, p = 0.815  Price distributions do not differ by rating
-Chi-square (equal rating shares)  chi2 = 5.79, p = 0.215  Ratings are evenly spread
++-----------------------+-------------------------+-----------------------------------+
+| Test                  | Result                  | Meaning                           |
++-----------------------+-------------------------+-----------------------------------+
+| Pearson correlation   | r = 0.028, p = 0.374    | No linear relationship            |
+| Spearman correlation  | rho = 0.029, p = 0.356  | No rank relationship              |
+| One-way ANOVA         | F = 0.366, p = 0.833    | Mean price same for all ratings   |
+| Kruskal-Wallis        | H = 1.564, p = 0.815    | Price spread same for all ratings |
+| Chi-square (ratings)  | chi2 = 5.79, p = 0.215  | Ratings are evenly spread         |
++-----------------------+-------------------------+-----------------------------------+
 
 Every p-value is well above 0.05, so I could not reject the hypothesis that mean price is the same for every rating. Price does not predict rating in this dataset.
 
@@ -110,3 +123,4 @@ Author
 Alizeh Asif
 
 Completed as part of the CodeAlpha Data Analytics Internship.
+
